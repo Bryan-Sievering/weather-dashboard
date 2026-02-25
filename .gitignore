@@ -1,0 +1,25 @@
+# Dependency directories
+node_modules/
+
+# Compiled output
+dist/
+tmp/
+out-tsc/
+bazel-out/
+
+# Angular cache and logs
+.angular/
+npm-debug.log
+yarn-error.log
+
+# IDEs
+.vscode/
+.idea/
+.history/
+
+# --- THE SECRET SAUCE (KEEP THESE OFF GITHUB) ---
+src/environments/environments.ts
+
+# System files
+.DS_Store
+Thumbs.db
