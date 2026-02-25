@@ -1,0 +1,25 @@
+<form [formGroup]="cityForm" (ngSubmit)="search()">
+  <input formControlName="city" placeholder="Enter city" />
+  <button>Search</button>
+</form>
+
+<p *ngIf="loading">⏳ Loading...</p>
+<p *ngIf="error" style="color:red">{{ error }}</p>
+
+<div *ngIf="weather$ | async as weather">
+  <h2>{{ weather.name }}</h2>
+  <p>Temperature: {{ weather.main.temp }}°F</p>
+  <p>Condition: {{ weather.weather[0].description }}</p>
+
+  <button (click)="addFavorite(weather.name)">⭐ Add Favorite</button>
+</div>
+
+<hr>
+
+<h3>⭐ Favorites</h3>
+<ul>
+  <li *ngFor="let city of favorites">
+    <button (click)="search(city)">{{ city }}</button>
+    <button (click)="removeFavorite(city)">❌</button>
+  </li>
+</ul>
